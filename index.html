@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Leave Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head> 
+<body>
+
+    <!-- Main Container -->
+    <div id="app" class="app-container">
+
+        <!-- Login View -->
+        <div id="login-view" class="view active">
+            <div class="card">
+                <h1>Leave Management</h1>
+                <p class="subtitle">Sign in to your account</p>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" class="form-input" required placeholder="test users and passwords are written at below login button">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" class="form-input" required placeholder="••••••••">
+                    </div>
+                    <div class="form-group">
+                        <label for="role">Role</label>
+                        <select id="role" name="role" class="form-input">
+                            <option value="user">Employee</option>
+                            <option value="admin">Admin</option>
+                            <option value="superadmin">Super Admin</option>
+                        </select>
+                    </div>
+                    <p id="login-error" class="error-message hidden"></p>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                 <p class="test-users">
+                    Test Users:<br>
+                    Employee: user/password | Admin: admin/password <br>| Super: superadmin/password
+                </p>
+            </div>
+        </div>
+
+        <!-- Main App View (Dashboard container) -->
+        <div id="app-view" class="view app-view-container">
+            <!-- Header -->
+            <header class="app-header card">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p class="subtitle">Welcome, <span id="user-name-display"></span>!</p>
+                </div>
+                <div>
+                    <button id="change-password-btn" class="btn-link">Change Password</button>
+                    <button id="logout-btn" class="btn btn-danger">Logout</button>
+                </div>
+            </header>
+
+            <!-- User Dashboard -->
+            <div id="user-dashboard" class="dashboard-content hidden">
+                 <div class="card">
+                    <div class="card-header">
+                        <h2>My Leave Requests</h2>
+                        <button id="apply-leave-btn" class="btn btn-success">Apply for Leave</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="leave-table">
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="user-leave-table">
+                                <!-- User leave data will be injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                 </div>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div id="admin-dashboard" class="dashboard-content hidden">
+                <div class="card">
+                    <h2>All Employee Leave Requests</h2>
+                    <div class="table-container">
+                         <table class="leave-table">
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Type</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-leave-table">
+                                <!-- All leave data will be injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Super Admin Dashboard -->
+            <div id="superadmin-dashboard" class="dashboard-content hidden">
+                 <div class="card">
+                    <h2>Manage All Leave Requests</h2>
+                    <div class="table-container">
+                         <table class="leave-table">
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Type</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="superadmin-leave-table">
+                                <!-- All leave data with actions will be injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Leave Form Modal -->
+    <div id="leave-form-modal" class="modal-overlay hidden">
+        <div class="modal-content card">
+            <h2 id="modal-title">Apply for Leave</h2>
+            <form id="leave-form">
+                <input type="hidden" id="leave-id">
+                <div class="form-group">
+                    <label for="leave-type">Leave Type</label>
+                    <select id="leave-type" class="form-input" required>
+                        <option value="Vacation">Vacation</option>
+                        <option value="Sick Leave">Sick Leave</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Unpaid">Unpaid</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="start-date">Start Date</label>
+                        <input type="date" id="start-date" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="end-date">End Date</label>
+                        <input type="date" id="end-date" class="form-input" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reason">Reason</label>
+                    <textarea id="reason" rows="3" class="form-input" required></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="cancel-leave-btn" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Change Password Modal -->
+    <div id="password-modal" class="modal-overlay hidden">
+        <div class="modal-content card">
+            <h2>Change Password</h2>
+            <form id="password-form">
+                <div id="email-step">
+                    <p class="subtitle">An OTP will be sent to your registered email to verify your identity.</p>
+                     <div class="form-group">
+                        <label for="email-for-otp">Email</label>
+                        <input type="email" id="email-for-otp" class="form-input" required placeholder="your.email@company.com">
+                     </div>
+                    <button type="button" id="send-otp-btn" class="btn btn-primary">Send OTP</button>
+                </div>
+                <div id="otp-step" class="hidden">
+                     <p class="subtitle">Enter the OTP sent to your email and your new password.</p>
+                     <div class="form-group">
+                        <label for="otp">OTP</label>
+                        <input type="text" id="otp" class="form-input" required placeholder="123456">
+                    </div>
+                     <div class="form-group">
+                        <label for="new-password">New Password</label>
+                        <input type="password" id="new-password" class="form-input" required>
+                    </div>
+                    <button type="submit" class="btn btn-success">Update Password</button>
+                </div>
+                 <button type="button" id="cancel-password-btn" class="btn btn-secondary">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <p id="toast-message"></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
